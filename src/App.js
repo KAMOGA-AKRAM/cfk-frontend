@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import AdminLayout from "./Layout/AdminLayout";
+import LoginPage from "./pages/LoginPage";
+import DashboardPage from "./pages/DashboardPage";
+import PlayersPage from "./pages/PlayersPage";
+import ProgramsPage from "./pages/ProgramsPage";
+import BookingsPage from "./pages/BookingsPage";
+import PublicBookingPage from "./pages/PublicBookingPage";
+
+import SessionsPage from "./pages/SessionsPage";
+
+<Route path="/sessions" element={<SessionsPage />} />
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AdminLayout>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/players" element={<PlayersPage />} />
+        <Route path="/programs" element={<ProgramsPage />} />
+        <Route path="/bookings" element={<BookingsPage />} />
+        {/* Public page for linking from CFK website */}
+        <Route path="/public/book" element={<PublicBookingPage />} />
+      </Routes>
+    </AdminLayout>
   );
 }
 
 export default App;
+
+
